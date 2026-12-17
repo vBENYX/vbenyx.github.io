@@ -16,7 +16,7 @@
   @keyframes haloRespira{from{transform:scale(1) translateY(0);opacity:.7}to{transform:scale(1.05) translateY(-12px);opacity:.9}}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{touch-action:pan-x pan-y}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px 14px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px 14px;overflow-x:clip}
   main{width:100%;max-width:440px;text-align:center}
   @keyframes capa{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -94,7 +94,7 @@
 
   .capa{animation:capa .8s cubic-bezier(.22,1.2,.36,1) both}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f56300}
-  .hero{margin-top:7px;font-size:clamp(38px,10.5vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.03;color:var(--texto)} .hero .palabra{display:inline-block;opacity:0;transform:translateY(16px);animation:palabraIn .7s cubic-bezier(.22,1.2,.36,1) both} .hero .palabra:nth-child(2){animation-delay:.12s}.hero .palabra:nth-child(3){animation-delay:.24s}.hero .palabra:nth-child(4){animation-delay:.36s} @keyframes palabraIn{to{opacity:1;transform:none}}
+  .hero{margin-top:7px;font-size:clamp(38px,10.5vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.03;color:var(--texto)} .hero .palabra{display:inline-block;opacity:0;transform:translateY(16px);animation:palabraIn .7s cubic-bezier(.22,1.2,.36,1) both} .hero .palabra:nth-child(2){animation-delay:.12s}.hero .palabra:nth-child(3){animation-delay:.24s}.hero .palabra:nth-child(4){animation-delay:.36s}.hero .palabra:nth-child(5){animation-delay:.48s} .hero-rot{display:inline-grid;text-align:left;vertical-align:bottom} .hero-rot>span{grid-area:1/1;opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1.2,.36,1),filter .55s ease;pointer-events:none} .hero-rot>span.activa{opacity:1;transform:none;filter:none} .hero-rot>span.sale{opacity:0;transform:translateY(-14px);filter:blur(6px)} @keyframes palabraIn{to{opacity:1;transform:none}}
   .hero-sub{margin:9px auto 0;max-width:520px;font-size:16px;line-height:1.35;letter-spacing:-.01em;color:var(--muted);animation-delay:.16s}
   .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px;animation-delay:.24s}
   .servicio{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:20px;padding:14px 12px;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
@@ -115,7 +115,7 @@
   @keyframes pildoraTurno{0%,16%,100%{background:rgba(255,255,255,.72)}8%{background:rgba(0,122,255,.14);border-color:rgba(0,122,255,.35)}}
   .apps-creadas{margin-top:10px;text-align:left;animation-delay:.4s}
   .apps-creadas h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 4px 7px}
-  .app-card{display:block;background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:24px;padding:16px;text-decoration:none;color:var(--texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
+  .app-card{position:relative;z-index:1;transform-origin:center;box-shadow:0 calc(8px + 16px*var(--producto,0)) calc(22px + 26px*var(--producto,0)) rgba(0,0,0,calc(.04 + .06*var(--producto,0))),inset 0 1px 0 rgba(255,255,255,.65);display:block;background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:24px;padding:16px;text-decoration:none;color:var(--texto);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
   .app-cabecera{display:flex;align-items:center;gap:14px}
   .app-icono{width:64px;height:64px;flex:none;border-radius:17px;background:linear-gradient(160deg,#fff,#f2f2f7);border:1px solid rgba(60,60,67,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.09),inset 0 1px 0 #fff;animation:productoIn .7s cubic-bezier(.22,1.2,.36,1) .48s both}
   .app-icono b{font-size:20px;font-weight:800;letter-spacing:-.5px;color:#cc0000;line-height:1}
@@ -134,7 +134,7 @@
   @media (min-width:760px){.hero{font-size:60px}.hero-sub{font-size:18px}.servicios{gap:12px;margin-top:22px}.servicio{padding:20px 18px}.servicio svg{width:29px;height:29px}.servicio h2{font-size:17px}.servicio p{font-size:13.5px}.realtime{padding:18px}.app-card{padding:20px 22px}.app-icono{width:72px;height:72px;border-radius:19px}.app-info strong{font-size:24px}}
 
   /* Dinamica Apple: fusion al scroll y reaccion entre tarjetas */
-  .hero-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:5;pointer-events:none;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:-.02em;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid var(--borde);box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);opacity:var(--fusion,0);transform:translate(-50%,calc(-16px + 16px*var(--fusion,0))) scale(calc(.9 + .1*var(--fusion,0)))}
+  .hero-pill .pill-palabra{display:inline-block;transition:opacity .4s ease,transform .4s ease}.hero-pill .pill-palabra.cambiando{opacity:0;transform:translateY(6px)} .hero-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:5;pointer-events:none;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:-.02em;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid var(--borde);box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);opacity:var(--fusion,0);transform:translate(-50%,calc(-16px + 16px*var(--fusion,0))) scale(calc(.9 + .1*var(--fusion,0)))}
   .sin-entrada{animation:none!important}
   .hero.sin-entrada .palabra{animation:none;opacity:1;transform:none}
   .servicio,.realtime,.app-card,.help{transform:translateX(var(--toque-x,0px)) translateY(var(--scroll-y,0px)) scale(calc(var(--scroll-esc,1)*var(--toque-esc,1)));opacity:calc(var(--scroll-op,1)*var(--toque-op,1));transition:transform .18s ease-out,opacity .3s ease,box-shadow .45s ease;will-change:transform,opacity}
@@ -233,15 +233,34 @@
   @keyframes miniPaso3{0%,78%{background:#d1d1d6}82%,94%{background:#34c759}97%,100%{background:#d1d1d6}}
   @keyframes miniNotif{0%,80%{opacity:0;transform:translateY(-140%) scale(.94)}84%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-140%) scale(.94)}}
   @media (max-width:380px){.mini-interfaz{width:114px;height:178px;padding:7px}.realtime-cuerpo{gap:10px}}
-  @media (prefers-reduced-motion:reduce){.mini-interfaz *{animation:none!important}.mini-notif{display:none}.mini-carrito em i:nth-child(3),.mini-pedir .ok,.mini-estado-top .e2{opacity:1}.mini-pedir{background:#34c759}.mini-barra i{transform:scaleX(1)}.mini-pasos i{background:#34c759}.hero .palabra{animation:none!important;opacity:1;transform:none}}
+  button.mini-mas{border:0;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button.mini-mas:focus-visible{outline:2px solid rgba(0,122,255,.55);outline-offset:2px}
+  .mini-plato{transition:background .35s ease}
+  .mini-plato.anadido{background:#eef6ff}
+  .mini-carrito em{transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+  .mini-carrito em.pop{transform:scale(1.4)}
+  .mini-interfaz.manual *{animation:none!important}
+  .mini-interfaz.manual .mini-notif{opacity:0;transform:translateY(-140%)}
+  .mini-interfaz.manual .mini-carrito em i{opacity:0}
+  .mini-interfaz.manual .mini-carrito em i.cuenta-manual{opacity:1}
+  .mini-interfaz.manual .mini-pedir{background:#007aff;transform:none}
+  .mini-interfaz.manual .mini-pedir span{opacity:0}
+  .mini-interfaz.manual .mini-pedir span.manual-total{opacity:1}
+  .mini-interfaz.manual .mini-estado-top b span{opacity:0}
+  .mini-interfaz.manual .mini-estado-top b span.e0{opacity:1}
+  .mini-interfaz.manual .mini-barra i{transform:scaleX(.34);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .mini-interfaz.manual .mini-pasos i{background:#d1d1d6}
+  .mini-interfaz.manual .mini-pasos i:nth-child(1){background:#34c759}
+  .mini-interfaz.reiniciar *{animation:none!important}
+  @media (prefers-reduced-motion:reduce){.mini-interfaz *{animation:none!important}.mini-notif{display:none}.mini-carrito em i:nth-child(3),.mini-pedir .ok,.mini-estado-top .e2{opacity:1}.mini-pedir{background:#34c759}.mini-barra i{transform:scaleX(1)}.mini-pasos i{background:#34c759}.hero .palabra{animation:none!important;opacity:1;transform:none}.hero-rot>span{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
-<div class="hero-pill" aria-hidden="true">Tu idea, en una app.</div>
+<div class="hero-pill" aria-hidden="true">Tu idea, en una <span class="pill-palabra">app.</span></div>
 <main>
   <p class="eyebrow capa">Aplicaciones y webs</p>
-  <h1 class="hero"><span class="palabra">Tu</span> <span class="palabra">idea,</span> <span class="palabra">en</span> <span class="palabra">una app.</span></h1>
+  <h1 class="hero"><span class="palabra">Tu</span> <span class="palabra">idea,</span> <span class="palabra">en</span> <span class="palabra">una</span> <span class="palabra hero-rot" id="heroRot"><span class="activa">app.</span><span>web.</span><span>tienda.</span></span></h1>
   <p class="hero-sub capa">Apps y webs a medida para empresas y negocios, con todo en tiempo real.</p>
   <section class="servicios capa" aria-label="Servicios">
     <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg><h2>Apps a medida</h2><p>Android, iPhone y ordenador.</p></article>
@@ -251,7 +270,7 @@
   <section class="realtime capa" aria-label="Servicios en tiempo real">
     <div class="realtime-cuerpo"><div class="realtime-texto"><h2>Todo <span>en tiempo real</span></h2>
     <p>Chats, reservas y sistemas multiusuario al instante para todos.</p>
-    <ul class="realtime-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chats en vivo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Reservas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Datos al instante</li></ul></div><div class="mini-interfaz" aria-hidden="true"><div class="mini-cabecera"><span><b>La Brasa</b><span>Pedidos en vivo</span></span><span class="mini-carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg><em><i>0</i><i>1</i><i>2</i></em></span></div><div class="mini-notif"><i><svg viewBox="0 0 24 24"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10 6h4"/></svg></i><span><b>La Brasa <span>ahora</span></b><p>Tu pedido va en camino</p></span></div><div class="mini-platos"><div class="mini-plato uno"><span class="mini-foto uno"><svg viewBox="0 0 24 24"><path d="M4 17h16M5.5 17a6.5 6.5 0 0 1 13 0M12 10.5V8.5M10 6.5h4"/></svg></span><span class="mini-plato-info"><b>Pasta trufa</b><span>12,90 €</span></span><span class="mini-mas">+</span></div><div class="mini-plato dos"><span class="mini-foto dos"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0zM8 10c1-3 4-4 6-2M13 10c.5-3 3-4.5 5-3.5"/></svg></span><span class="mini-plato-info"><b>Ensalada</b><span>8,50 €</span></span><span class="mini-mas">+</span></div></div><div class="mini-pedir"><span class="t0">Tu pedido · 0,00 €</span><span class="t1">Pedir · 12,90 €</span><span class="t2">Pedir · 21,40 €</span><span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pedido confirmado</span></div><div class="mini-estado"><div class="mini-estado-top"><b><span class="e0">Confirmado</span><span class="e1">En preparación</span><span class="e2">En camino</span></b><span>12 min</span></div><div class="mini-barra"><i></i></div><div class="mini-pasos"><i></i><i></i><i></i></div></div></div></div>
+    <ul class="realtime-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chats en vivo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Reservas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Datos al instante</li></ul></div><div class="mini-interfaz" id="miniInterfaz"><div class="mini-cabecera"><span><b>La Brasa</b><span>Pedidos en vivo</span></span><span class="mini-carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg><em id="miniBadge"><i>0</i><i>1</i><i>2</i><i class="cuenta-manual">0</i></em></span></div><div class="mini-notif"><i><svg viewBox="0 0 24 24"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10 6h4"/></svg></i><span><b>La Brasa <span>ahora</span></b><p>Tu pedido va en camino</p></span></div><div class="mini-platos"><div class="mini-plato uno"><span class="mini-foto uno"><svg viewBox="0 0 24 24"><path d="M4 17h16M5.5 17a6.5 6.5 0 0 1 13 0M12 10.5V8.5M10 6.5h4"/></svg></span><span class="mini-plato-info"><b>Pasta trufa</b><span>12,90 €</span></span><button type="button" class="mini-mas" data-precio="12.90" aria-label="Añadir Pasta trufa al pedido">+</button></div><div class="mini-plato dos"><span class="mini-foto dos"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0zM8 10c1-3 4-4 6-2M13 10c.5-3 3-4.5 5-3.5"/></svg></span><span class="mini-plato-info"><b>Ensalada</b><span>8,50 €</span></span><button type="button" class="mini-mas" data-precio="8.50" aria-label="Añadir Ensalada al pedido">+</button></div></div><div class="mini-pedir"><span class="t0">Tu pedido · 0,00 €</span><span class="t1">Pedir · 12,90 €</span><span class="t2">Pedir · 21,40 €</span><span class="manual-total">Tu pedido · 0,00 €</span><span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pedido confirmado</span></div><div class="mini-estado"><div class="mini-estado-top"><b><span class="e0">Confirmado</span><span class="e1">En preparación</span><span class="e2">En camino</span></b><span>12 min</span></div><div class="mini-barra"><i></i></div><div class="mini-pasos"><i></i><i></i><i></i></div></div></div></div>
   </section>
   <section class="apps-creadas capa" aria-label="Apps creadas">
     <h2>Apps creadas</h2>
@@ -271,6 +290,49 @@
   <div class="name-row" id="nameRow"><input id="chatName" placeholder="Tu nombre" autocomplete="name" maxlength="60"></div><div class="chat-status" id="chatStatus"></div><form class="composer" id="composer"><input id="chatInput" placeholder="iMessage" autocomplete="off"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>
 </div>
 <script>
+/* Titular rotativo y mini app de pedidos tocable. */
+(function(){
+  const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rot=document.getElementById('heroRot'),pill=document.querySelector('.pill-palabra');
+  if(rot&&!reducido){
+    const palabras=[...rot.children],textos=palabras.map(el=>el.textContent);let idx=0;
+    setInterval(()=>{
+      if(document.hidden)return;
+      const saliente=palabras[idx];idx=(idx+1)%palabras.length;
+      saliente.classList.remove('activa');saliente.classList.add('sale');
+      palabras[idx].classList.remove('sale');palabras[idx].classList.add('activa');
+      setTimeout(()=>saliente.classList.remove('sale'),600);
+      if(pill){pill.classList.add('cambiando');setTimeout(()=>{pill.textContent=textos[idx];pill.classList.remove('cambiando');},220);}
+    },3000);
+  }
+  const mini=document.getElementById('miniInterfaz');
+  if(mini){
+    const badge=document.getElementById('miniBadge'),cuenta=mini.querySelector('.cuenta-manual'),
+          totalEl=mini.querySelector('.manual-total');
+    let cuentaN=0,total=0,reanudar=null;
+    const formato=n=>n.toFixed(2).replace('.',',')+' €';
+    function retomar(){
+      mini.classList.remove('manual');cuentaN=0;total=0;
+      mini.classList.add('reiniciar');void mini.offsetWidth;
+      requestAnimationFrame(()=>mini.classList.remove('reiniciar'));
+    }
+    mini.querySelectorAll('button.mini-mas').forEach(btn=>{
+      btn.addEventListener('pointerdown',e=>e.stopPropagation());
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(!mini.classList.contains('manual')){cuentaN=0;total=0;mini.classList.add('manual');}
+        cuentaN++;total+=parseFloat(btn.dataset.precio);
+        cuenta.textContent=cuentaN;
+        totalEl.textContent='Pedir · '+formato(total);
+        badge.classList.remove('pop');void badge.offsetWidth;badge.classList.add('pop');
+        setTimeout(()=>badge.classList.remove('pop'),380);
+        const plato=btn.closest('.mini-plato');
+        plato.classList.add('anadido');setTimeout(()=>plato.classList.remove('anadido'),650);
+        clearTimeout(reanudar);reanudar=setTimeout(retomar,4500);
+      });
+    });
+  }
+})();
 /* Dinamica Apple: el titular se fusiona en una pildora de cristal al
    hacer scroll, las tarjetas se acercan/escalan segun su posicion y
    al tocar una las demas se apartan. Solo transform/opacity con rAF. */
@@ -289,11 +351,20 @@
     if(sub){sub.style.transform='translateY('+(-8*f)+'px)';sub.style.opacity=1-f;}
     const centro=innerHeight/2;
     tarjetas.forEach(el=>{
-      const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-centro)/Math.max(centro,1);
+      const r=el.getBoundingClientRect(),medio=r.top+r.height/2,d=Math.abs(medio-centro)/Math.max(centro,1);
+      if(el.classList.contains('app-card')){
+        /* Ficha de producto: al acercarse al centro crece y se centra. */
+        const p=Math.max(0,Math.min(1,1-d*1.15)),suave=p*p*(3-2*p);
+        el.style.setProperty('--producto',suave.toFixed(3));
+        el.style.setProperty('--scroll-esc',(.965+.085*suave).toFixed(4));
+        el.style.setProperty('--scroll-op',(.78+.22*suave).toFixed(3));
+        el.style.setProperty('--scroll-y',((centro-medio)*.06*suave).toFixed(1)+'px');
+        return;
+      }
       const cerca=Math.max(0,Math.min(1,d-.25));
       el.style.setProperty('--scroll-esc',(1-.045*cerca).toFixed(4));
       el.style.setProperty('--scroll-op',(1-.28*cerca).toFixed(3));
-      el.style.setProperty('--scroll-y',(10*cerca*(r.top+r.height/2<centro?-1:1)).toFixed(1)+'px');
+      el.style.setProperty('--scroll-y',(10*cerca*(medio<centro?-1:1)).toFixed(1)+'px');
     });
   }
   function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(dinamica);}}
