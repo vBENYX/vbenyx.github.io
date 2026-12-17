@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.vbenyx.xpologistics",
+      "sha256_cert_fingerprints": [
+        "C1:4B:C8:08:63:A0:FB:C6:72:DE:2F:92:56:4A:61:FC:4C:F4:3F:47:9F:6C:AB:5A:08:1F:C4:62:7A:90:CE:8B"
+      ]
+    }
+  }
+]
