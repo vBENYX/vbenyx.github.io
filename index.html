@@ -29,13 +29,13 @@
   html,body{touch-action:pan-x pan-y}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;background:#fff;color:var(--texto);overflow-x:clip}
   main{width:100%}
-  .bloque{padding:56px 22px}
+  .bloque{position:relative;padding:48px 22px;border-radius:30px 30px 0 0;margin-top:-22px;box-shadow:0 -14px 34px rgba(0,0,0,.05)}
   .bloque-gris{background:var(--gris)}
   .contenedor{width:100%;max-width:1120px;margin:0 auto;text-align:center}
   .revelar{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
   .revelar.visible{opacity:1;transform:none}
   /* Hero */
-  .hero-bloque{padding:72px 22px 20px;text-align:center}
+  .hero-bloque{padding:64px 22px 8px;text-align:center}
   .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f56300}
   .hero{margin-top:12px;font-size:clamp(46px,12vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
   .hero .palabra{display:inline-block;opacity:0;transform:translateY(18px);animation:palabraIn .8s cubic-bezier(.22,1.2,.36,1) both}
@@ -53,9 +53,13 @@
   .seccion-titulo{font-size:clamp(32px,8.5vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
   .seccion-texto{margin:14px auto 0;max-width:620px;font-size:17px;line-height:1.45;color:var(--muted)}
   /* Tiempo real protagonista */
-  .realtime{padding-top:34px}
+  .realtime{position:relative;background:#fff}
+  .realtime-pista{height:158svh}
+  .realtime-fijo{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding:58px 22px 34px}
+  .realtime-fijo .contenedor{width:100%}
+  .realtime .seccion-titulo,.realtime .seccion-texto{will-change:transform,opacity}
   .realtime-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;list-style:none}
-  .realtime-lista li{display:flex;align-items:center;gap:7px;background:#fff;border:.5px solid rgba(60,60,67,.12);border-radius:999px;padding:8px 14px 8px 11px;font-size:13.5px;font-weight:600;animation:pildoraTurno 12s ease-in-out infinite}
+  .realtime-lista li{display:flex;align-items:center;gap:7px;background:#fff;border:.5px solid rgba(60,60,67,.12);border-radius:999px;padding:8px 14px 8px 11px;font-size:13.5px;font-weight:600;animation:pildoraTurno 12s ease-in-out infinite;transition:background .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
   .realtime-lista svg{width:18px;height:18px;flex:none;animation:iconoTurno 12s cubic-bezier(.34,1.56,.64,1) infinite}
   .realtime-lista li:nth-child(2),.realtime-lista li:nth-child(2) svg{animation-delay:2.4s}
   .realtime-lista li:nth-child(3),.realtime-lista li:nth-child(3) svg{animation-delay:4.8s}
@@ -63,17 +67,23 @@
   .realtime-lista li:nth-child(5),.realtime-lista li:nth-child(5) svg{animation-delay:9.6s}
   @keyframes pildoraTurno{0%,16%,100%{background:#fff}8%{background:rgba(0,122,255,.10)}}
   @keyframes iconoTurno{0%,9%,100%{transform:none}4%{transform:scale(1.18) rotate(-4deg)}6.5%{transform:scale(1.05) rotate(2deg)}}
-  .mini-escena{height:300px;margin-top:26px;display:flex;justify-content:center;align-items:flex-start}
-  .mini-interfaz{transform:scale(1.62);transform-origin:top center}
+  /* Con scroll, las pildoras se iluminan en orden segun el progreso (scrub) */
+  .realtime-lista.scrub li{animation:none}
+  .realtime-lista.scrub li.activa{background:rgba(0,122,255,.12);transform:scale(1.06)}
+  .realtime-lista.scrub li.activa svg{animation:none;transform:scale(1.18) rotate(-4deg)}
+  .mini-escena{height:300px;margin-top:22px;display:flex;justify-content:center;align-items:flex-start}
+  .mini-interfaz{--mini-esc:1.62;transform:translateY(var(--mini-y,0px)) scale(calc(var(--mini-esc)*var(--mini-crece,1)));transform-origin:top center;will-change:transform}
   /* Servicios */
   .servicios{display:grid;grid-template-columns:1fr;gap:38px;margin-top:8px;text-align:center}
+  .servicio.revelar:nth-child(2){transition-delay:.12s}
+  .servicio.revelar:nth-child(3){transition-delay:.24s}
   .servicio svg{width:52px;height:52px;animation:iconoTurno 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
   .servicio:nth-child(2) svg{animation-delay:2.4s}.servicio:nth-child(3) svg{animation-delay:4.8s}
   .servicio h2{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.025em}
   .servicio p{margin:7px auto 0;max-width:300px;font-size:16px;line-height:1.45;color:var(--muted)}
   /* Apps creadas: baldosas de producto */
   .apps-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px;text-align:center}
-  .app-card{display:flex;flex-direction:column;align-items:center;background:var(--gris);border-radius:28px;padding:38px 26px 30px;text-decoration:none;color:var(--texto);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+  .app-card{display:flex;flex-direction:column;align-items:center;background:var(--gris);border-radius:28px;padding:34px 26px 28px;text-decoration:none;color:var(--texto);transform:scale(calc(.965 + .045*var(--cerca,1)));opacity:calc(.78 + .22*var(--cerca,1));will-change:transform,opacity}
   .app-card:active{transform:scale(.985)}
   @media (hover:hover){.app-card:hover{transform:scale(1.012)}}
   .app-cabecera{display:contents}
@@ -207,7 +217,7 @@
   /* Cierre foto y chat */
   .help{display:flex;align-items:center;gap:20px;max-width:820px;margin:0 auto;text-align:left}
   .help img{width:104px;height:132px;border-radius:22px;object-fit:cover;object-position:center top;flex:none}
-  .help-foto{position:relative;flex:none;line-height:0}
+  .help-foto{position:relative;flex:none;line-height:0;transform:scale(calc(.94 + .06*var(--cerca,1)));will-change:transform}
   .help-foto img{display:block}
   .help-badge{position:absolute;right:-10px;bottom:-10px;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(0,0,0,.12);display:grid;place-items:center}
   .help-badge svg{grid-area:1/1;width:22px;height:22px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.55) rotate(-8deg);transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
@@ -225,30 +235,29 @@
   .note{padding:26px 22px 34px;font-size:13px;line-height:1.45;color:var(--muted);text-align:center;background:var(--gris)}
   /* Móvil como Apple en iPhone: bloques con aire, producto grande, sin tarjetas de cristal */
   @media (max-width:759px){
-    .bloque{padding:54px 20px}
-    .hero-bloque{padding:calc(52px + env(safe-area-inset-top)) 24px 26px}
+    .bloque{padding:42px 20px}
+    .hero-bloque{padding:calc(44px + env(safe-area-inset-top)) 24px 10px}
     .eyebrow{font-size:12px;letter-spacing:.16em}
     .hero{margin-top:14px;font-size:clamp(42px,11.5vw,52px);line-height:1.04}
     .hero-sub{margin-top:16px;max-width:330px;font-size:17.5px;line-height:1.45}
-    .realtime{padding-top:36px}
+    .realtime-pista{height:148svh}
+    .realtime-fijo{padding:calc(50px + env(safe-area-inset-top)) 20px 26px}
     .seccion-titulo{font-size:clamp(34px,9vw,40px);line-height:1.08}
     .seccion-texto{margin-top:12px;max-width:340px;font-size:16.5px;line-height:1.45}
     .realtime-lista{gap:7px;margin-top:20px;max-width:360px;margin-inline:auto}
     .realtime-lista li{gap:6px;padding:7px 12px 7px 10px;font-size:12.5px}
     .realtime-lista svg{width:16px;height:16px}
-    .mini-escena{height:394px;margin-top:30px}
-    .mini-interfaz{transform:scale(2.12)}
-    .servicios{gap:0;margin-top:0}
-    .servicio{padding:28px 8px}
-    .servicio:first-child{padding-top:6px}
-    .servicio:last-child{padding-bottom:6px}
-    .servicio+.servicio{border-top:.5px solid var(--linea)}
+    .mini-escena{height:368px;margin-top:24px}
+    .mini-interfaz{--mini-esc:2.02}
+    .servicios{display:block;margin-top:0}
+    .servicio{position:sticky;top:calc(58px + env(safe-area-inset-top) + var(--i,0)*16px);background:var(--gris);border-radius:26px;padding:24px 10px 26px;box-shadow:0 -10px 26px rgba(0,0,0,.05)}
+    .servicio+.servicio{margin-top:14px}
     .servicio svg{width:44px;height:44px}
     .servicio h2{margin-top:12px;font-size:21px}
     .servicio p{max-width:320px;font-size:15px}
-    .apps-grid{gap:14px;margin-top:28px}
-    .app-card{padding:34px 22px 28px;border-radius:26px}
-    .app-icono{width:80px;height:80px;border-radius:20px}
+    .apps-grid{gap:14px;margin-top:24px}
+    .app-card{padding:28px 22px 24px;border-radius:26px}
+    .app-icono{width:74px;height:74px;border-radius:19px}
     .app-icono svg{width:46px;height:46px}
     .app-info{margin-top:16px}
     .app-info strong{font-size:26px}
@@ -256,7 +265,7 @@
     .app-datos{margin-top:20px;padding-top:16px}
     .app-datos li{font-size:12px}
     .app-boton{margin-top:20px;min-height:48px;padding:13px 28px;font-size:15.5px}
-    .help{flex-direction:column;gap:22px;text-align:center}
+    .help{flex-direction:column;gap:18px;text-align:center}
     .help img{width:112px;height:140px;border-radius:24px}
     .help h2{font-size:26px}
     .help p{max-width:320px;margin-inline:auto;font-size:15.5px}
@@ -264,29 +273,36 @@
     .note{padding:24px 24px calc(30px + env(safe-area-inset-bottom))}
   }
   @media (max-width:380px){
-    .bloque{padding:48px 18px}
+    .bloque{padding:38px 18px}
     .hero-bloque{padding-inline:20px}
-    .mini-escena{height:350px}
-    .mini-interfaz{transform:scale(1.94)}
+    .mini-escena{height:332px}
+    .mini-interfaz{--mini-esc:1.84}
     .app-card{padding:30px 18px 26px}
     .app-datos li{font-size:11.5px}
   }
   @media (max-width:340px){
     .hero{font-size:40px}
-    .mini-escena{height:322px}
-    .mini-interfaz{transform:scale(1.78)}
+    .mini-escena{height:306px}
+    .mini-interfaz{--mini-esc:1.68}
+  }
+  @media (max-height:700px){
+    .realtime-fijo{padding-top:44px;padding-bottom:18px}
+    .mini-escena{height:300px;margin-top:16px}
+    .mini-interfaz{--mini-esc:1.66}
+    .realtime-lista{margin-top:14px}
   }
   @media (min-width:760px){
-    .bloque{padding:84px 40px}
-    .hero-bloque{padding:104px 40px 30px}
+    .bloque{padding:66px 40px}
+    .hero-bloque{padding:88px 40px 14px}
     .hero{font-size:80px}
     .hero-sub{font-size:21px}
-    .realtime{padding-top:44px}
-    .mini-escena{height:392px;margin-top:36px}
-    .mini-interfaz{transform:scale(2.12)}
+    .realtime-pista{height:152svh}
+    .realtime-fijo{padding:70px 40px 40px}
+    .mini-escena{height:382px;margin-top:30px}
+    .mini-interfaz{--mini-esc:2.08}
     .servicios{grid-template-columns:repeat(3,1fr);gap:44px}
     .apps-grid{grid-template-columns:1fr 1fr;gap:22px}
-    .app-card{padding:48px 34px 36px}
+    .app-card{padding:42px 34px 32px}
     .help{gap:34px}
     .help img{width:150px;height:190px;border-radius:26px}
     .help h2{font-size:34px;min-height:1.15em}
@@ -294,7 +310,7 @@
   }
   @media (min-width:1200px){.hero{font-size:88px}}
   @media (max-height:520px){.chat{max-height:calc(100dvh - 16px);display:flex;flex-direction:column}.chat-head{min-height:56px;padding-block:6px}.msgs{min-height:0;flex:1 1 auto;max-height:none}.chat-status{min-height:16px}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}.hero-pill{display:none}.hero .palabra{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}.hero-pill{display:none}.hero .palabra{opacity:1;transform:none}.realtime-pista{height:auto}.realtime-fijo{position:static;min-height:0}.servicio{position:static}.app-card,.help-foto{transform:none;opacity:1}}
 
   .chat{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 24px));margin:auto;background:var(--chat);border:.5px solid rgba(60,60,67,.16);border-radius:80px;box-shadow:0 24px 64px rgba(0,0,0,.18),0 2px 10px rgba(0,0,0,.06);overflow:hidden;transform:translate(var(--chat-dx,0px),var(--chat-dy,36px)) scale(var(--chat-esc,.94));transform-origin:center;opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .58s cubic-bezier(.32,1.22,.36,1),opacity .3s ease,border-radius .58s cubic-bezier(.32,1.22,.36,1);z-index:10;text-align:left}
   .chat.open{transform:none;border-radius:30px;opacity:1;pointer-events:auto}
@@ -351,15 +367,15 @@
   <h1 class="hero"><span class="palabra">Tu</span> <span class="palabra">idea,</span> <span class="palabra">en</span> <span class="palabra">una</span> <span class="palabra hero-rot" id="heroRot"><span class="activa">app.</span><span>web.</span><span>tienda.</span></span></h1>
   <p class="hero-sub">Apps y webs a medida para empresas y negocios, con todo en tiempo real.</p>
 </div></section>
-  <section class="bloque realtime" aria-label="Servicios en tiempo real"><div class="contenedor revelar">
+  <section class="realtime" aria-label="Servicios en tiempo real"><div class="realtime-pista"><div class="realtime-fijo"><div class="contenedor revelar">
     <h2 class="seccion-titulo">Todo en tiempo real.</h2>
     <p class="seccion-texto">Chats, reservas y sistemas multiusuario que se actualizan al instante para todos.</p>
     <ul class="realtime-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chats en vivo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Reservas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Datos al instante</li></ul><div class="mini-escena"><div class="mini-interfaz" id="miniInterfaz"><div class="mini-cabecera"><span><b>La Brasa</b><span>Pedidos en vivo</span></span><span class="mini-carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg><em id="miniBadge"><i>0</i><i>1</i><i>2</i><i class="cuenta-manual">0</i></em></span></div><div class="mini-notif"><i><svg viewBox="0 0 24 24"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10 6h4"/></svg></i><span><b>La Brasa <span>ahora</span></b><p>Tu pedido va en camino</p></span></div><div class="mini-platos"><div class="mini-plato uno"><span class="mini-foto uno"><svg viewBox="0 0 24 24"><path d="M4 17h16M5.5 17a6.5 6.5 0 0 1 13 0M12 10.5V8.5M10 6.5h4"/></svg></span><span class="mini-plato-info"><b>Pasta trufa</b><span>12,90 €</span></span><button type="button" class="mini-mas" data-precio="12.90" aria-label="Añadir Pasta trufa al pedido">+</button></div><div class="mini-plato dos"><span class="mini-foto dos"><svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0zM8 10c1-3 4-4 6-2M13 10c.5-3 3-4.5 5-3.5"/></svg></span><span class="mini-plato-info"><b>Ensalada</b><span>8,50 €</span></span><button type="button" class="mini-mas" data-precio="8.50" aria-label="Añadir Ensalada al pedido">+</button></div></div><div class="mini-pedir"><span class="t0">Tu pedido · 0,00 €</span><span class="t1">Pedir · 12,90 €</span><span class="t2">Pedir · 21,40 €</span><span class="manual-total">Tu pedido · 0,00 €</span><span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pedido confirmado</span></div><div class="mini-estado"><div class="mini-estado-top"><b><span class="e0">Confirmado</span><span class="e1">En preparación</span><span class="e2">En camino</span></b><span>12 min</span></div><div class="mini-barra"><i></i></div><div class="mini-pasos"><i></i><i></i><i></i></div></div></div></div>
-  </div></section>
-  <section class="bloque bloque-gris" aria-label="Servicios"><div class="contenedor"><div class="servicios revelar">
-    <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg><h2>Apps a medida</h2><p>Android, iPhone y ordenador.</p></article>
-    <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M3 8.5h18M6 6.5h.01M8.5 6.5h.01"/></svg><h2>Webs para negocios</h2><p>Limpias, rápidas, estilo Apple.</p></article>
-    <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4.5L20 8v12"/><path d="M9.5 20v-5h5v5"/></svg><h2>Para empresas</h2><p>Registros, calendarios y avisos.</p></article>
+  </div></div></div></section>
+  <section class="bloque bloque-gris" aria-label="Servicios"><div class="contenedor"><div class="servicios">
+    <article class="servicio revelar" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg><h2>Apps a medida</h2><p>Android, iPhone y ordenador.</p></article>
+    <article class="servicio revelar" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M3 8.5h18M6 6.5h.01M8.5 6.5h.01"/></svg><h2>Webs para negocios</h2><p>Limpias, rápidas, estilo Apple.</p></article>
+    <article class="servicio revelar" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4.5L20 8v12"/><path d="M9.5 20v-5h5v5"/></svg><h2>Para empresas</h2><p>Registros, calendarios y avisos.</p></article>
   </div></div></section>
   <section class="bloque" aria-label="Apps creadas"><div class="contenedor revelar"><h2 class="seccion-titulo">Apps creadas.</h2><div class="apps-grid">
     <div class="app-card" id="appRegistroPrivada" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="avisoPrivado" aria-expanded="false" aria-label="App de registro, aplicación privada"><span class="app-cabecera"><span class="app-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="m9.3 13.2 2 2 3.6-4"/></svg></span><span class="app-info"><strong>App de registro</strong><small>El registro de plataformas, en tu bolsillo.</small></span><span class="app-boton"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Privada</span></span><ul class="app-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Tiempo real</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li></ul></div>
@@ -468,23 +484,59 @@
     else if(e.key==='Tab'){e.preventDefault();entendido.focus({preventScroll:true});}
   });
 })();
-/* Dinamica Apple: el titular se fusiona en una pildora al hacer
-   scroll y cada bloque se revela al entrar en pantalla. */
+/* Dinamica Apple investigada en apple.com: escenas fijadas (sticky)
+   cuyo progreso lo manda el scroll (scrub), producto que crece,
+   titulares que se fusionan y bloques que se apilan. Todo con
+   transform/opacity y un solo rAF; sin JS o con reduced-motion,
+   el contenido se ve igual. */
 (function(){
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero=document.querySelector('.hero'),eyebrow=document.querySelector('.eyebrow'),sub=document.querySelector('.hero-sub');
+const pista=document.querySelector('.realtime-pista'),fijo=document.querySelector('.realtime-fijo');
+const rtTitulo=document.querySelector('.realtime .seccion-titulo'),rtTexto=document.querySelector('.realtime .seccion-texto');
+const lista=document.querySelector('.realtime-lista'),pildoras=lista?[...lista.children]:[];
+const mini=document.querySelector('.mini-interfaz');
+const cercaEls=[...document.querySelectorAll('.app-card,.help-foto')];
+if(lista&&!reducido)lista.classList.add('scrub');
+const clamp=v=>Math.max(0,Math.min(1,v));
 let pendiente=false;
-function fusion(){
+function escena(){
   pendiente=false;
-  const f=Math.max(0,Math.min(1,scrollY/140));
+  /* Hero: se encoge, se desenfoca y se fusiona en la pildora superior */
+  const f=clamp(scrollY/150);
   document.documentElement.style.setProperty('--fusion',f.toFixed(3));
-  const t='translateY('+(-26*f)+'px) scale('+(1-.08*f)+')';
-  hero.style.transform=t;hero.style.opacity=1-f;
-  eyebrow.style.opacity=1-f;sub.style.opacity=1-f;
+  if(hero){hero.style.transform='translateY('+(-30*f)+'px) scale('+(1-.1*f)+')';hero.style.opacity=1-f;hero.style.filter=f>0?'blur('+(5*f).toFixed(1)+'px)':'';}
+  if(eyebrow)eyebrow.style.opacity=1-f;
+  if(sub){sub.style.opacity=1-f;sub.style.transform='translateY('+(-16*f)+'px)';}
+  if(reducido)return;
+  /* Tiempo real fijado: el scroll manda; la mini app crece y se
+     centra, el titular cede y las pildoras se iluminan en orden */
+  if(pista&&mini){
+    const r=pista.getBoundingClientRect();
+    const recorrido=Math.max(1,r.height-innerHeight);
+    const pr=clamp(-r.top/recorrido);
+    const suave=pr*pr*(3-2*pr);
+    mini.style.setProperty('--mini-crece',(0.9+0.17*suave).toFixed(3));
+    mini.style.setProperty('--mini-y',(30-58*suave).toFixed(1)+'px');
+    if(rtTitulo){rtTitulo.style.transform='translateY('+(-12*suave)+'px) scale('+(1-.045*suave)+')';rtTitulo.style.opacity=1-.28*suave;}
+    if(rtTexto)rtTexto.style.opacity=1-.45*suave;
+    const activa=Math.min(pildoras.length-1,Math.floor(pr*pildoras.length));
+    pildoras.forEach((li,i)=>li.classList.toggle('activa',i===activa&&r.top<innerHeight&&r.bottom>0));
+  }
+  /* Baldosas y foto: crecen al acercarse al centro de la pantalla */
+  const centro=innerHeight/2;
+  cercaEls.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.bottom<-80||r.top>innerHeight+80)return;
+    const cerca=1-clamp(Math.abs(r.top+r.height/2-centro)/(innerHeight*.62));
+    el.style.setProperty('--cerca',cerca.toFixed(3));
+  });
 }
-function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(fusion);}}
+function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(escena);}}
 addEventListener('scroll',pedir,{passive:true});
 addEventListener('resize',pedir);
-fusion();
+escena();
+/* Revelado con red de seguridad: nada queda invisible */
 const bloques=document.querySelectorAll('.revelar');
 function revelarVisibles(){
   bloques.forEach(b=>{
@@ -493,7 +545,7 @@ function revelarVisibles(){
     if(r.top<innerHeight*1.05&&r.bottom>0)b.classList.add('visible');
   });
 }
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if('IntersectionObserver' in window&&!reducido){
   const io=new IntersectionObserver(entradas=>{
     entradas.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
   },{threshold:0,rootMargin:'0px 0px 12% 0px'});
