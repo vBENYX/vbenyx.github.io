@@ -29,19 +29,24 @@
   .btn2{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(120,120,128,.12);color:#007aff;font-size:17px;font-weight:600;text-decoration:none;padding:14px;border-radius:999px;margin-top:10px}
   .btn2:active{opacity:.7}
   .howto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .howto-card{background:#f5f5f7;border-radius:20px;padding:12px 8px 11px}
-  .howto-card svg{width:56px;height:64px;display:block;margin:0 auto}
-  .howto-card h3{margin-top:7px;font-size:14px;letter-spacing:-.2px}
+  .howto-card{background:linear-gradient(180deg,#fbfbfd,#f0f0f4);border:1px solid rgba(0,0,0,.04);border-radius:22px;padding:12px 8px 11px;transition:transform .25s cubic-bezier(.34,1.4,.64,1)}
+  .howto-card:active{transform:scale(.96)}
+  .howto-card svg{width:68px;height:76px;display:block;margin:0 auto;overflow:visible}
+  .howto-card h3{margin-top:6px;font-size:14px;letter-spacing:-.2px}
   .howto-card p{margin-top:3px;font-size:11.5px;line-height:1.35;color:#6e6e73}
-  .howto .flecha-baja{animation:baja 2.6s cubic-bezier(.45,0,.55,1) infinite}
-  .howto .check{opacity:0;transform-origin:28px 44px;animation:check 2.6s ease infinite}
-  .howto .flecha-sube{animation:sube 2.6s cubic-bezier(.45,0,.55,1) infinite}
-  .howto .mas{transform-origin:28px 46px;animation:mas 2.6s ease infinite}
-  @keyframes baja{0%{transform:translateY(-4px);opacity:0}25%,55%{opacity:1}70%,100%{transform:translateY(5px);opacity:0}}
-  @keyframes check{0%,62%{opacity:0;transform:scale(.6)}78%,100%{opacity:1;transform:scale(1)}}
-  @keyframes sube{0%{transform:translateY(4px);opacity:0}25%,55%{opacity:1}70%,100%{transform:translateY(-4px);opacity:0}}
-  @keyframes mas{0%,62%{transform:scale(.85);opacity:.45}80%,100%{transform:scale(1);opacity:1}}
-  @media (prefers-reduced-motion:reduce){.howto .flecha-baja,.howto .flecha-sube,.howto .check,.howto .mas{animation:none}.howto .check{opacity:1}}
+  .howto .a-flecha{animation:aFlecha 3.2s cubic-bezier(.45,0,.55,1) infinite}
+  .howto .a-barra{transform-origin:26px 56px;animation:aBarra 3.2s cubic-bezier(.45,0,.55,1) infinite}
+  .howto .a-check{opacity:0;transform-origin:50px 62px;animation:aCheck 3.2s cubic-bezier(.34,1.56,.64,1) infinite}
+  .howto .i-flecha{animation:iFlecha 3.2s cubic-bezier(.45,0,.55,1) 1.6s infinite backwards}
+  .howto .i-hoja{animation:iHoja 3.2s cubic-bezier(.22,1,.36,1) 1.6s infinite backwards}
+  .howto .i-mas{transform-origin:36px 58px;animation:iMas 3.2s cubic-bezier(.34,1.56,.64,1) 1.6s infinite backwards}
+  @keyframes aFlecha{0%{transform:translateY(-7px);opacity:0}18%,42%{transform:translateY(0);opacity:1}58%,100%{transform:translateY(7px);opacity:0}}
+  @keyframes aBarra{0%,15%{transform:scaleX(0)}55%,82%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+  @keyframes aCheck{0%,58%{opacity:0;transform:scale(.4)}72%{opacity:1;transform:scale(1.18)}82%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+  @keyframes iFlecha{0%{transform:translateY(6px);opacity:0}18%,42%{transform:translateY(0);opacity:1}58%,100%{transform:translateY(-6px);opacity:0}}
+  @keyframes iHoja{0%,30%{transform:translateY(10px);opacity:0}50%,82%{transform:translateY(0);opacity:1}94%,100%{transform:translateY(6px);opacity:0}}
+  @keyframes iMas{0%,52%{transform:scale(.8);opacity:.4}68%{transform:scale(1.15);opacity:1}80%,92%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.5}}
+  @media (prefers-reduced-motion:reduce){.howto .a-flecha,.howto .a-barra,.howto .a-check,.howto .i-flecha,.howto .i-hoja,.howto .i-mas{animation:none}.howto .a-check{opacity:1}.howto-card{transition:none}}
   .note{margin-top:12px;font-size:13px;line-height:1.45;color:#6e6e73;text-align:center}
 
   .help{margin-top:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,.06);border-radius:28px;padding:18px;display:flex;align-items:center;gap:16px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.06)}
@@ -88,8 +93,8 @@
     .logo{font-size:64px}
     .card{padding:30px 34px}
     .btn,.btn2{max-width:420px;margin-left:auto;margin-right:auto}
-    .howto{max-width:480px;margin-left:auto;margin-right:auto}
-    .howto-card svg{width:64px;height:74px}
+    .howto{max-width:520px;margin-left:auto;margin-right:auto}
+    .howto-card svg{width:80px;height:89px}
     .help{padding:22px}
     .help img{width:104px;height:128px}
     .help h2{font-size:22px}
@@ -106,21 +111,11 @@
     <a class="btn2" href="https://vbenyx.github.io/XPO-LOGISTICS/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App de registro XPO</a>
     <div class="howto">
       <div class="howto-card">
-        <svg viewBox="0 0 56 64" fill="none" aria-hidden="true"><rect x="14" y="4" width="28" height="56" rx="8" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="24" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="flecha-baja" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 18v14"/><path d="M21.5 26.5 28 33l6.5-6.5"/></g><path d="M21 40h14" stroke="#d2d2d7" stroke-width="2.2" stroke-linecap="round"/><g class="check"><circle cx="28" cy="49" r="7" fill="#34c759"/><path d="M24.8 49.2l2.2 2.2 4.2-4.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        <svg viewBox="0 0 72 80" fill="none" aria-hidden="true"><rect x="22" y="4" width="28" height="62" rx="9" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="32" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="a-flecha" stroke="#007aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 18v16"/><path d="M28.5 27.5 36 35l7.5-7.5"/></g><rect x="26" y="53" width="20" height="5" rx="2.5" fill="#e5e5ea"/><rect class="a-barra" x="26" y="53" width="20" height="5" rx="2.5" fill="#007aff"/><g class="a-check"><circle cx="50" cy="62" r="9" fill="#34c759" stroke="#fff" stroke-width="2.4"/><path d="M45.8 62.2l2.8 2.8 5.4-5.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
         <h3>En Android</h3><p>Descarga · Abre<br>Permite e instala</p>
       </div>
       <div class="howto-card">
-        <svg viewBox="0 0 56 64" fill="none" aria-hidden="true"><rect x="14" y="4" width="28" height="56" rx="8" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="24" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="flecha-sube" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 30V16"/><path d="M21.5 22.5 28 16l6.5 6.5"/></g><path d="M22 25v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-7" stroke="#007aff" stroke-width="2.2" stroke-linecap="round"/><g class="mas"><rect x="21" y="40" width="14" height="14" rx="4" fill="#1d1d1f"/><path d="M28 44v6M25 47h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g></svg>
-        <h3>En iPhone</h3><p>Compartir · Añadir<br>a pantalla de inicio</p>
-      </div>
-    </div>
-    <div class="howto">
-      <div class="howto-card">
-        <svg viewBox="0 0 56 64" fill="none" aria-hidden="true"><rect x="14" y="4" width="28" height="56" rx="8" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="24" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="flecha-baja" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 18v14"/><path d="M21.5 26.5 28 33l6.5-6.5"/></g><path d="M21 40h14" stroke="#d2d2d7" stroke-width="2.2" stroke-linecap="round"/><g class="check"><circle cx="28" cy="49" r="7" fill="#34c759"/><path d="M24.8 49.2l2.2 2.2 4.2-4.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-        <h3>En Android</h3><p>Descarga · Abre<br>Permite e instala</p>
-      </div>
-      <div class="howto-card">
-        <svg viewBox="0 0 56 64" fill="none" aria-hidden="true"><rect x="14" y="4" width="28" height="56" rx="8" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="24" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="flecha-sube" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 30V16"/><path d="M21.5 22.5 28 16l6.5 6.5"/></g><path d="M22 25v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-7" stroke="#007aff" stroke-width="2.2" stroke-linecap="round"/><g class="mas"><rect x="21" y="40" width="14" height="14" rx="4" fill="#1d1d1f"/><path d="M28 44v6M25 47h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+        <svg viewBox="0 0 72 80" fill="none" aria-hidden="true"><rect x="22" y="4" width="28" height="62" rx="9" fill="#fff" stroke="#d2d2d7" stroke-width="1.6"/><rect x="32" y="8.5" width="8" height="2.4" rx="1.2" fill="#d2d2d7"/><g class="i-flecha" stroke="#007aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 32V16"/><path d="M28.5 23.5 36 16l7.5 7.5"/></g><path d="M29 25v8a3.5 3.5 0 0 0 3.5 3.5h7A3.5 3.5 0 0 0 43 33v-8" stroke="#007aff" stroke-width="2.4" stroke-linecap="round"/><g class="i-hoja"><rect x="25" y="42" width="22" height="20" rx="6" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.2"/><rect x="29" y="45.5" width="14" height="2.6" rx="1.3" fill="#d2d2d7"/></g><g class="i-mas"><rect x="29" y="51" width="14" height="14" rx="4.5" fill="#1d1d1f"/><path d="M36 55v6M33 58h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g></svg>
         <h3>En iPhone</h3><p>Compartir · Añadir<br>a pantalla de inicio</p>
       </div>
     </div>
