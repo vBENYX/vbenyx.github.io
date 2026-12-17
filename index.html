@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
 <title>XPO · Descargar la app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  body{font-family:Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
   main{width:100%;max-width:420px;text-align:center;animation:in .6s cubic-bezier(.22,1,.36,1) both}
   @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .logo{font-size:clamp(34px,11vw,54px);font-weight:800;letter-spacing:-1px;line-height:1;white-space:nowrap}
-  .logo .xpo{display:inline-block;color:#e31837;background:linear-gradient(100deg,#e31837 35%,#ff7a8a 50%,#e31837 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:logoIn .8s cubic-bezier(.22,1.4,.36,1) both,shine 4.5s ease-in-out 1.2s infinite}
-  .logo .logistics{display:inline-block;color:#1d1d1f;font-weight:600;letter-spacing:1px;animation:logIn .8s cubic-bezier(.22,1.4,.36,1) .12s both}
+  .logo{font-size:clamp(34px,11vw,54px);font-weight:900;letter-spacing:-2px;line-height:1;white-space:nowrap}
+  .logo .xpo{display:inline-block;color:#cc0000;background:linear-gradient(100deg,#cc0000 35%,#ff5a5a 50%,#cc0000 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:logoIn .8s cubic-bezier(.22,1.4,.36,1) both,shine 4.5s ease-in-out 1.2s infinite}
+  .logo .logistics{display:inline-block;color:#000;font-weight:700;letter-spacing:-1px;animation:logIn .8s cubic-bezier(.22,1.4,.36,1) .12s both}
   @keyframes logoIn{from{opacity:0;transform:translateX(-26px) scale(.92)}to{opacity:1;transform:none}}
-  @keyframes logIn{from{opacity:0;transform:translateX(26px);letter-spacing:6px}to{opacity:1;transform:none;letter-spacing:1px}}
+  @keyframes logIn{from{opacity:0;transform:translateX(26px);letter-spacing:4px}to{opacity:1;transform:none;letter-spacing:-1px}}
   @keyframes shine{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   .sub{margin-top:8px;font-size:17px;color:#6e6e73}
@@ -31,7 +33,7 @@
 </head>
 <body>
 <main>
-  <div class="logo"><span class="xpo">XPO</span> <span class="logistics">LOGISTICS</span></div>
+  <div class="logo"><span class="xpo">XPO</span> <span class="logistics">Logistics</span></div>
   <p class="sub">La app de registro, en tu Android</p>
   <div class="card">
     <a class="btn" href="https://vbenyx.github.io/XPO-LOGISTICS.apk" download>Descargar para Android</a>
