@@ -9,8 +9,8 @@
 <style>
 
   :root{color-scheme:light;--bg1:#fbfbfd;--bg2:#f5f5f7;--bg3:#ececf0;--texto:#1d1d1f;--muted:#6e6e73;--azul:#007aff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.72);--borde:rgba(255,255,255,.7);--sombra:0 18px 50px rgba(0,0,0,.08);--chat:#fff;--chat-head:rgba(250,250,252,.82);--burbuja:#e9e9eb;--input:#fff;--fin:#f2f2f7;--icono-cierre:#3a3a3c;--linea:rgba(60,60,67,.14);--campo-borde:rgba(60,60,67,.22)}
-  body::before{content:"";position:fixed;inset:-6%;z-index:-1;background:radial-gradient(460px 330px at 14% 10%,rgba(0,122,255,.15),transparent 65%),radial-gradient(430px 320px at 88% 24%,rgba(255,149,0,.11),transparent 65%),radial-gradient(420px 320px at 50% 98%,rgba(52,199,89,.11),transparent 65%);animation:haloRespira 14s ease-in-out infinite alternate}
-  @keyframes haloRespira{from{transform:scale(1) translateY(0);opacity:.82}to{transform:scale(1.06) translateY(-14px);opacity:1}}
+  body::before{content:"";position:fixed;inset:-6%;z-index:-1;background:radial-gradient(460px 330px at 14% 10%,rgba(0,122,255,.06),transparent 65%),radial-gradient(430px 320px at 88% 24%,rgba(255,149,0,.045),transparent 65%),radial-gradient(420px 320px at 50% 98%,rgba(52,199,89,.045),transparent 65%);animation:haloRespira 14s ease-in-out infinite alternate}
+  @keyframes haloRespira{from{transform:scale(1) translateY(0);opacity:.7}to{transform:scale(1.05) translateY(-12px);opacity:.9}}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{touch-action:pan-x pan-y}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px 14px}
@@ -35,7 +35,7 @@
   .help p{margin-top:3px;font-size:13px;line-height:1.3;color:var(--muted);min-height:2.6em;transition:opacity .45s ease .05s,transform .45s cubic-bezier(.22,1,.36,1) .05s}
   .help .cambiando{opacity:0;transform:translateY(7px)}
   .help button{margin-top:7px;border:0;background:var(--azul);color:#fff;font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s ease,filter .2s ease}
-  .help button:active{transform:scale(.93);opacity:.9;filter:brightness(1.08)}
+  .help button:active{transform:scale(.93);opacity:.9}
   .chat{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:var(--chat);border:1px solid var(--borde);border-radius:80px;box-shadow:0 24px 70px rgba(0,0,0,.22);overflow:hidden;transform:translate(var(--chat-dx,0px),var(--chat-dy,36px)) scale(var(--chat-esc,.94));transform-origin:center;opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .58s cubic-bezier(.32,1.22,.36,1),opacity .3s ease,border-radius .58s cubic-bezier(.32,1.22,.36,1);z-index:10;text-align:left}
   .chat.open{transform:none;border-radius:28px;opacity:1;pointer-events:auto}
   .chat-head{display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--chat-head);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:.5px solid var(--linea)}
@@ -82,8 +82,7 @@
 
   .capa{animation:capa .8s cubic-bezier(.22,1.2,.36,1) both}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f56300}
-  .hero{margin-top:7px;font-size:clamp(38px,10.5vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.03;animation-delay:.08s;background:linear-gradient(105deg,var(--texto) 42%,#5e5ce6 50%,var(--azul) 55%,var(--texto) 63%);background-size:260% 100%;background-position:115% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:capa .85s cubic-bezier(.22,1.2,.36,1) .08s both,heroBrillo 9s ease-in-out 2.4s infinite}
-  @keyframes heroBrillo{0%,72%{background-position:115% 0}88%,100%{background-position:-35% 0}}
+  .hero{margin-top:7px;font-size:clamp(38px,10.5vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.03;color:var(--texto)} .hero .palabra{display:inline-block;opacity:0;transform:translateY(16px);animation:palabraIn .7s cubic-bezier(.22,1.2,.36,1) both} .hero .palabra:nth-child(2){animation-delay:.12s}.hero .palabra:nth-child(3){animation-delay:.24s}.hero .palabra:nth-child(4){animation-delay:.36s} @keyframes palabraIn{to{opacity:1;transform:none}}
   .hero-sub{margin:9px auto 0;max-width:520px;font-size:16px;line-height:1.35;letter-spacing:-.01em;color:var(--muted);animation-delay:.16s}
   .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px;animation-delay:.24s}
   .servicio{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:20px;padding:14px 12px;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
@@ -98,9 +97,10 @@
   .realtime h2 span{color:var(--azul)}
   .realtime p{margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted)}
   .realtime-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;list-style:none}
-  .realtime-lista li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--borde);border-radius:999px;padding:6px 10px 6px 8px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .realtime-lista li{animation:pildoraTurno 12s ease-in-out infinite;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--borde);border-radius:999px;padding:6px 10px 6px 8px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
     .realtime-lista svg{width:17px;height:17px;flex:none;transform-origin:center;animation:iconoTurno 12s cubic-bezier(.34,1.56,.64,1) infinite}
-  .realtime-lista li:nth-child(2) svg{animation-delay:2.4s}.realtime-lista li:nth-child(3) svg{animation-delay:4.8s}.realtime-lista li:nth-child(4) svg{animation-delay:7.2s}.realtime-lista li:nth-child(5) svg{animation-delay:9.6s}
+  .realtime-lista li:nth-child(2) svg{animation-delay:2.4s}.realtime-lista li:nth-child(2){animation-delay:2.4s}.realtime-lista li:nth-child(3) svg{animation-delay:4.8s}.realtime-lista li:nth-child(3){animation-delay:4.8s}.realtime-lista li:nth-child(4) svg{animation-delay:7.2s}.realtime-lista li:nth-child(4){animation-delay:7.2s}.realtime-lista li:nth-child(5) svg{animation-delay:9.6s}.realtime-lista li:nth-child(5){animation-delay:9.6s}
+  @keyframes pildoraTurno{0%,16%,100%{background:rgba(255,255,255,.72)}8%{background:rgba(0,122,255,.14);border-color:rgba(0,122,255,.35)}}
   .apps-creadas{margin-top:10px;text-align:left;animation-delay:.4s}
   .apps-creadas h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 4px 7px}
   .app-card{display:flex;align-items:center;gap:13px;background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:20px;padding:12px 14px;text-decoration:none;color:var(--texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
@@ -117,7 +117,7 @@
   /* Dinamica Apple: fusion al scroll y reaccion entre tarjetas */
   .hero-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:5;pointer-events:none;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:-.02em;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid var(--borde);box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);opacity:var(--fusion,0);transform:translate(-50%,calc(-16px + 16px*var(--fusion,0))) scale(calc(.9 + .1*var(--fusion,0)))}
   .sin-entrada{animation:none!important}
-  .hero.sin-entrada{animation:heroBrillo 9s ease-in-out 2.4s infinite!important}
+  .hero.sin-entrada .palabra{animation:none;opacity:1;transform:none}
   .servicio,.realtime,.app-card,.help{transform:translateX(var(--toque-x,0px)) translateY(var(--scroll-y,0px)) scale(calc(var(--scroll-esc,1)*var(--toque-esc,1)));opacity:calc(var(--scroll-op,1)*var(--toque-op,1));transition:transform .18s ease-out,opacity .3s ease,box-shadow .45s ease;will-change:transform,opacity}
   body.tocando .servicio,body.tocando .realtime,body.tocando .app-card,body.tocando .help,body.tocando .realtime-lista li{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .35s ease,box-shadow .45s ease}
   .servicio{position:relative}
@@ -133,6 +133,20 @@
   body.tocando-app .servicio,body.tocando-app .realtime,body.tocando-app .help{--toque-esc:.98;--toque-op:.72}
   @media (hover:hover){.servicio:hover{--toque-esc:1.03}.app-card:hover{--toque-esc:1.015}}
   @media (prefers-reduced-motion:reduce){.hero-pill{display:none}.servicio,.realtime,.app-card,.help,.realtime-lista li{transform:none!important;opacity:1!important}}
+
+  .realtime-cuerpo{display:flex;align-items:center;gap:14px;text-align:left}
+  .realtime-texto{flex:1;min-width:0}
+  .realtime .realtime-lista{justify-content:flex-start}
+  .mini-fono{width:82px;height:128px;flex:none;border-radius:20px;background:#fff;border:1px solid rgba(60,60,67,.16);box-shadow:0 10px 26px rgba(0,0,0,.10);padding:14px 8px 8px;position:relative;overflow:hidden}
+  .mini-fono::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:26px;height:5px;border-radius:999px;background:#1d1d1f}
+  .mini-msg{max-width:88%;padding:5px 7px;border-radius:11px;font-size:8.5px;line-height:1.25;margin-top:5px;opacity:0;animation:miniMsg 9s cubic-bezier(.34,1.3,.64,1) infinite}
+  .mini-msg.them{background:#e9e9eb;border-bottom-left-radius:3px}
+  .mini-msg.me{background:#007aff;color:#fff;margin-left:auto;border-bottom-right-radius:3px;animation-delay:1.6s}
+  .mini-reserva{margin-top:7px;background:rgba(52,199,89,.14);color:#1c7a38;border-radius:11px;padding:6px 7px;font-size:8.5px;font-weight:600;line-height:1.25;opacity:0;transform:translateY(8px) scale(.94);animation:miniReserva 9s cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:3.2s}
+  @keyframes miniMsg{0%{opacity:0;transform:translateY(9px) scale(.92)}7%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+  @keyframes miniReserva{0%{opacity:0;transform:translateY(8px) scale(.94)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+  @media (max-width:380px){.mini-fono{width:72px;height:118px}}
+  @media (prefers-reduced-motion:reduce){.mini-msg,.mini-reserva{animation:none!important;opacity:1;transform:none}.hero .palabra{animation:none!important;opacity:1;transform:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
@@ -140,7 +154,7 @@
 <div class="hero-pill" aria-hidden="true">Tu idea, en una app.</div>
 <main>
   <p class="eyebrow capa">Aplicaciones y webs</p>
-  <h1 class="hero capa">Tu idea, en una app.</h1>
+  <h1 class="hero"><span class="palabra">Tu</span> <span class="palabra">idea,</span> <span class="palabra">en</span> <span class="palabra">una app.</span></h1>
   <p class="hero-sub capa">Apps y webs a medida para empresas y negocios, con todo en tiempo real.</p>
   <section class="servicios capa" aria-label="Servicios">
     <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg><h2>Apps a medida</h2><p>Android, iPhone y ordenador.</p></article>
@@ -148,9 +162,9 @@
     <article class="servicio"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4.5L20 8v12"/><path d="M9.5 20v-5h5v5"/></svg><h2>Para empresas</h2><p>Registros, calendarios y avisos.</p></article>
   </section>
   <section class="realtime capa" aria-label="Servicios en tiempo real">
-    <h2>Todo <span>en tiempo real</span></h2>
+    <div class="realtime-cuerpo"><div class="realtime-texto"><h2>Todo <span>en tiempo real</span></h2>
     <p>Chats, reservas y sistemas multiusuario al instante para todos.</p>
-    <ul class="realtime-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chats en vivo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Reservas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Datos al instante</li></ul>
+    <ul class="realtime-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chats en vivo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Reservas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>Multiusuario</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg>Notificaciones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#5e5ce6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg>Datos al instante</li></ul></div><div class="mini-fono" aria-hidden="true"><div class="mini-msg them">¿Queda hueco hoy?</div><div class="mini-msg me">Sí, a las 17:30</div><div class="mini-reserva">Reserva confirmada · 17:30</div></div></div>
   </section>
   <section class="apps-creadas capa" aria-label="Apps creadas">
     <h2>Apps creadas</h2>
