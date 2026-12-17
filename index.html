@@ -87,8 +87,7 @@
   .hero-sub{margin:9px auto 0;max-width:520px;font-size:16px;line-height:1.35;letter-spacing:-.01em;color:var(--muted);animation-delay:.16s}
   .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px;animation-delay:.24s}
   .servicio{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:20px;padding:14px 12px;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
-  .servicio:active{transform:scale(.965)}
-  @media (hover:hover){.servicio:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.7)}.app-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.7)}}
+    @media (hover:hover){.servicio:hover{box-shadow:0 16px 38px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.7)}.app-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.7)}}
   .servicio svg{width:25px;height:25px;transform-origin:center;animation:iconoTurno 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
   .servicio:nth-child(2) svg{animation-delay:2.4s}.servicio:nth-child(3) svg{animation-delay:4.8s}
   @keyframes iconoTurno{0%,9%,100%{transform:none}4%{transform:scale(1.18) rotate(-4deg)}6.5%{transform:scale(1.05) rotate(2deg)}}
@@ -100,14 +99,12 @@
   .realtime p{margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted)}
   .realtime-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;list-style:none}
   .realtime-lista li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--borde);border-radius:999px;padding:6px 10px 6px 8px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-  .realtime-lista li:active{transform:scale(.94)}
-  .realtime-lista svg{width:17px;height:17px;flex:none;transform-origin:center;animation:iconoTurno 12s cubic-bezier(.34,1.56,.64,1) infinite}
+    .realtime-lista svg{width:17px;height:17px;flex:none;transform-origin:center;animation:iconoTurno 12s cubic-bezier(.34,1.56,.64,1) infinite}
   .realtime-lista li:nth-child(2) svg{animation-delay:2.4s}.realtime-lista li:nth-child(3) svg{animation-delay:4.8s}.realtime-lista li:nth-child(4) svg{animation-delay:7.2s}.realtime-lista li:nth-child(5) svg{animation-delay:9.6s}
   .apps-creadas{margin-top:10px;text-align:left;animation-delay:.4s}
   .apps-creadas h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 4px 7px}
   .app-card{display:flex;align-items:center;gap:13px;background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--borde);border-radius:20px;padding:12px 14px;text-decoration:none;color:var(--texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
-  .app-card:active{transform:scale(.975)}
-  .app-icono{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(160deg,#fff,#f2f2f7);border:1px solid rgba(60,60,67,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 1px 0 #fff}
+    .app-icono{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(160deg,#fff,#f2f2f7);border:1px solid rgba(60,60,67,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 1px 0 #fff}
   .app-icono b{font-size:17px;font-weight:800;letter-spacing:-.5px;color:#cc0000;line-height:1}
   .app-icono span{font-size:7.5px;font-weight:600;letter-spacing:.04em;color:#1d1d1f;margin-top:2px}
   .app-info{flex:1;min-width:0}
@@ -116,10 +113,31 @@
   .app-flecha{width:18px;height:18px;flex:none;color:#c7c7cc}
   @media (max-width:380px){.servicio{padding:12px 10px}.servicio h2{font-size:14px}.servicio p{font-size:11.5px}}
   @media (min-width:760px){.hero{font-size:60px}.hero-sub{font-size:18px}.servicios{gap:12px;margin-top:22px}.servicio{padding:20px 18px}.servicio svg{width:29px;height:29px}.servicio h2{font-size:17px}.servicio p{font-size:13.5px}.realtime{padding:18px}.app-card{padding:14px 18px}}
+
+  /* Dinamica Apple: fusion al scroll y reaccion entre tarjetas */
+  .hero-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:5;pointer-events:none;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:-.02em;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid var(--borde);box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);opacity:var(--fusion,0);transform:translate(-50%,calc(-16px + 16px*var(--fusion,0))) scale(calc(.9 + .1*var(--fusion,0)))}
+  .sin-entrada{animation:none!important}
+  .hero.sin-entrada{animation:heroBrillo 9s ease-in-out 2.4s infinite!important}
+  .servicio,.realtime,.app-card,.help{transform:translateX(var(--toque-x,0px)) translateY(var(--scroll-y,0px)) scale(calc(var(--scroll-esc,1)*var(--toque-esc,1)));opacity:calc(var(--scroll-op,1)*var(--toque-op,1));transition:transform .18s ease-out,opacity .3s ease,box-shadow .45s ease;will-change:transform,opacity}
+  body.tocando .servicio,body.tocando .realtime,body.tocando .app-card,body.tocando .help,body.tocando .realtime-lista li{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .35s ease,box-shadow .45s ease}
+  .servicio{position:relative}
+  .servicio.tocada{--toque-esc:1.08;z-index:2;box-shadow:0 20px 44px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.75)}
+  .servicio.apartada-izq{--toque-x:-8px;--toque-esc:.92;--toque-op:.48}
+  .servicio.apartada-der{--toque-x:8px;--toque-esc:.92;--toque-op:.48}
+  .realtime-lista li{transform:scale(var(--toque-esc,1));opacity:var(--toque-op,1)}
+  .realtime-lista li.tocada{--toque-esc:1.14}
+  .realtime-lista li.apartada{--toque-esc:.9;--toque-op:.45}
+  body.tocando-realtime .realtime{--toque-esc:1.025}
+  body.tocando-realtime .servicio,body.tocando-realtime .app-card,body.tocando-realtime .help{--toque-esc:.975;--toque-op:.68}
+  body.tocando-app .app-card{--toque-esc:1.025}
+  body.tocando-app .servicio,body.tocando-app .realtime,body.tocando-app .help{--toque-esc:.98;--toque-op:.72}
+  @media (hover:hover){.servicio:hover{--toque-esc:1.03}.app-card:hover{--toque-esc:1.015}}
+  @media (prefers-reduced-motion:reduce){.hero-pill{display:none}.servicio,.realtime,.app-card,.help,.realtime-lista li{transform:none!important;opacity:1!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
+<div class="hero-pill" aria-hidden="true">Tu idea, en una app.</div>
 <main>
   <p class="eyebrow capa">Aplicaciones y webs</p>
   <h1 class="hero capa">Tu idea, en una app.</h1>
@@ -152,6 +170,61 @@
   <div class="name-row" id="nameRow"><input id="chatName" placeholder="Tu nombre" autocomplete="name" maxlength="60"></div><div class="chat-status" id="chatStatus"></div><form class="composer" id="composer"><input id="chatInput" placeholder="iMessage" autocomplete="off"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>
 </div>
 <script>
+/* Dinamica Apple: el titular se fusiona en una pildora de cristal al
+   hacer scroll, las tarjetas se acercan/escalan segun su posicion y
+   al tocar una las demas se apartan. Solo transform/opacity con rAF. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const hero=document.querySelector('.hero'),eyebrow=document.querySelector('.eyebrow'),sub=document.querySelector('.hero-sub');
+  const tarjetas=[...document.querySelectorAll('.servicio,.realtime,.app-card,.help')];
+  setTimeout(()=>{document.querySelectorAll('.capa,.help,.note').forEach(el=>el.classList.add('sin-entrada'));},1050);
+  let pendiente=false;
+  function dinamica(){
+    pendiente=false;
+    const y=scrollY,f=Math.max(0,Math.min(1,y/95));
+    document.documentElement.style.setProperty('--fusion',f.toFixed(3));
+    if(hero){hero.style.transform='translateY('+(-20*f)+'px) scale('+(1-.22*f)+')';hero.style.opacity=1-.9*f;}
+    if(eyebrow){eyebrow.style.transform='translateY('+(-12*f)+'px)';eyebrow.style.opacity=1-f;}
+    if(sub){sub.style.transform='translateY('+(-8*f)+'px)';sub.style.opacity=1-f;}
+    const centro=innerHeight/2;
+    tarjetas.forEach(el=>{
+      const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-centro)/Math.max(centro,1);
+      const cerca=Math.max(0,Math.min(1,d-.25));
+      el.style.setProperty('--scroll-esc',(1-.045*cerca).toFixed(4));
+      el.style.setProperty('--scroll-op',(1-.28*cerca).toFixed(3));
+      el.style.setProperty('--scroll-y',(10*cerca*(r.top+r.height/2<centro?-1:1)).toFixed(1)+'px');
+    });
+  }
+  function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(dinamica);}}
+  addEventListener('scroll',pedir,{passive:true});
+  addEventListener('resize',pedir);
+  setTimeout(pedir,1100);
+  /* Toque: la tarjeta crece y las demas se apartan; al soltar, vuelve. */
+  function soltar(){
+    document.body.classList.remove('tocando','tocando-realtime','tocando-app');
+    document.querySelectorAll('.tocada,.apartada,.apartada-izq,.apartada-der').forEach(el=>el.classList.remove('tocada','apartada','apartada-izq','apartada-der'));
+  }
+  const servicios=[...document.querySelectorAll('.servicio')];
+  servicios.forEach((card,i)=>{
+    card.addEventListener('pointerdown',()=>{
+      soltar();document.body.classList.add('tocando');card.classList.add('tocada');
+      servicios.forEach((otra,j)=>{if(j!==i)otra.classList.add(j<i?'apartada-izq':'apartada-der');});
+    });
+  });
+  const pildoras=[...document.querySelectorAll('.realtime-lista li')];
+  pildoras.forEach(li=>{
+    li.addEventListener('pointerdown',e=>{
+      e.stopPropagation();soltar();document.body.classList.add('tocando');li.classList.add('tocada');
+      pildoras.forEach(otra=>{if(otra!==li)otra.classList.add('apartada');});
+    });
+  });
+  const realtime=document.querySelector('.realtime');
+  if(realtime)realtime.addEventListener('pointerdown',()=>{soltar();document.body.classList.add('tocando','tocando-realtime');});
+  const app=document.querySelector('.app-card');
+  if(app)app.addEventListener('pointerdown',()=>{soltar();document.body.classList.add('tocando','tocando-app');});
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>setTimeout(soltar,90)));
+  document.addEventListener('pointerleave',soltar);
+})();
 // Safari iOS ignora user-scalable desde iOS 10: bloqueo real del zoom por gestos,
 // sin tocar el scroll de un dedo, los botones ni la escritura en el chat.
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
