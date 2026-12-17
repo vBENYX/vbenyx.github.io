@@ -30,7 +30,7 @@
   @keyframes haloRespira{from{transform:scale(1) translateY(0);opacity:.7}to{transform:scale(1.05) translateY(-12px);opacity:.9}}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{touch-action:pan-x pan-y}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px 14px;overflow-x:clip}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:safe center;justify-content:center;padding:12px 14px;overflow-x:clip}
   main{width:100%;max-width:440px;text-align:center}
   @keyframes capa{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -267,6 +267,8 @@
   .mini-interfaz.manual .mini-pasos i:nth-child(1){background:#34c759}
   .mini-interfaz.reiniciar *{animation:none!important}
   @media (prefers-reduced-motion:reduce){.mini-interfaz *{animation:none!important}.mini-notif{display:none}.mini-carrito em i:nth-child(3),.mini-pedir .ok,.mini-estado-top .e2{opacity:1}.mini-pedir{background:#34c759}.mini-barra i{transform:scaleX(1)}.mini-pasos i{background:#34c759}.hero .palabra{animation:none!important;opacity:1;transform:none}.hero-rot>span{transition:none}}
+  @media (max-width:340px){body{padding-inline:10px}.servicios{gap:7px}.servicio{padding:11px 8px}.servicio h2{font-size:13px}.servicio p{font-size:11px}.realtime{padding:11px}.mini-interfaz{width:106px}.help{padding:12px;gap:11px}.help img{width:58px;height:76px}.help h2{font-size:15.5px}.help p{font-size:12px}.app-boton{padding:8px 11px}}
+  @media (max-height:520px){body{align-items:flex-start}.chat{max-height:calc(100dvh - 16px);display:flex;flex-direction:column}.chat-head{min-height:56px;padding-block:6px}.msgs{min-height:0;flex:1 1 auto;max-height:none}.chat-status{min-height:16px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
