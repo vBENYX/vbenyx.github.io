@@ -14,12 +14,15 @@
   body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(420px 300px at 12% 8%,rgba(204,0,0,.14),transparent 65%),radial-gradient(460px 340px at 88% 22%,rgba(0,122,255,.16),transparent 65%),radial-gradient(380px 300px at 50% 96%,rgba(52,199,89,.1),transparent 65%)}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{touch-action:pan-x pan-y}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Roboto,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px 14px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Roboto,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--texto);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top)) 14px 14px}
   main{width:100%;max-width:440px;text-align:center}
   @keyframes capa{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
-  .volver{display:inline-flex;align-items:center;gap:3px;margin-bottom:14px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--borde);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:var(--azul);font-size:14px;font-weight:600;letter-spacing:-.2px;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;animation:capa .8s cubic-bezier(.22,1.2,.36,1) both}
-  .volver svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .volver:active{transform:scale(.94);opacity:.85}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:9;padding-top:env(safe-area-inset-top);background:rgba(251,251,253,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:.5px solid var(--linea);animation:navIn .7s cubic-bezier(.22,1,.36,1) both}
+  @keyframes navIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+  .nav-inner{width:min(100%,472px);height:44px;margin:0 auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .nav-home{justify-self:start;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;color:var(--texto);text-decoration:none;transition:opacity .15s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .nav-home svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav-home:active{opacity:.45;transform:scale(.9)}
   .logo{font-size:clamp(34px,11vw,54px);font-weight:900;letter-spacing:-2px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1);animation:capa .8s cubic-bezier(.22,1.2,.36,1) both}
   .logo:active{transform:scale(.965)}
   .logo:active .xpo{animation:logoIn .8s cubic-bezier(.22,1.4,.36,1) both,shineTap .75s ease-in-out}
@@ -149,6 +152,7 @@
   @media (prefers-reduced-motion:reduce){.chat,.bubble,.chat-hora,.chat-escribiendo,.composer button{animation:none!important;transition:none!important}.chat-escribiendo i{animation:none}}
   @media (min-width:760px){
     main{max-width:760px}
+    .nav-inner{width:min(100%,788px)}
     .logo{font-size:64px}
     .card{padding:30px 34px}
     .btn,.btn2{max-width:420px;margin-left:auto;margin-right:auto}
@@ -164,8 +168,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
+<header class="nav"><div class="nav-inner"><a class="nav-home" href="https://vbenyx.github.io/" aria-label="Página principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8"/><path d="M6 9.2V19a1 1 0 0 0 1 1h3.2v-5.4h3.6V20H17a1 1 0 0 0 1-1V9.2"/></svg></a></div></header>
 <main>
-  <a class="volver" href="https://vbenyx.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Presentación</a>
   <div class="logo"><span class="xpo">XPO</span> <span class="logistics">Logistics</span></div>
   <p class="collab">En colaboración con <strong>CODE</strong></p>
   <div class="card">
@@ -181,7 +185,7 @@
         <g class="escena final"><g class="anim resorte"><path d="M36 17l11 4v9c0 8-4.8 13.4-11 16-6.2-2.6-11-8-11-16v-9Z" fill="#34c759"/><path class="anim check" d="M30.5 31.5l4 4 7.5-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="anim pulsa"><rect x="27" y="52" width="18" height="9" rx="4.5" fill="#1d1d1f"/><text x="36" y="58.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#fff" font-family="-apple-system,Arial">Instalar</text></g></g>
         </g></svg>
         <div class="progreso" aria-hidden="true"><i></i></div>
-        <ol class="pasos"><li class="paso"><b>1</b>DescargarDescargar</li><li class="paso"><b>2</b>Abrir el archivo</li><li class="paso"><b>3</b>Permitir e instalar</li></ol>
+        <ol class="pasos"><li class="paso"><b>1</b>Descargar</li><li class="paso"><b>2</b>Abrir el archivo</li><li class="paso"><b>3</b>Permitir e instalar</li></ol>
       </div>
       <div class="howto-card iphone">
         <h3>En iPhone</h3>
@@ -192,7 +196,7 @@
         <g class="escena final"><rect x="27" y="16" width="8" height="8" rx="2.4" fill="#e5e5ea"/><rect x="37" y="16" width="8" height="8" rx="2.4" fill="#e5e5ea"/><g class="anim resorte"><rect x="27" y="27" width="8" height="8" rx="2.4" fill="#cc0000"/><text x="31" y="33" text-anchor="middle" font-size="4.6" font-weight="800" fill="#fff" font-family="Roboto,Arial">XPO</text></g><rect x="37" y="27" width="8" height="8" rx="2.4" fill="#e5e5ea"/><g class="anim pulsa"><rect x="25" y="46" width="22" height="11" rx="5.5" fill="#007aff"/><text x="36" y="53.6" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fff" font-family="-apple-system,Arial">Añadir</text></g><circle class="anim onda" cx="36" cy="51.5" r="7" fill="none" stroke="#007aff" stroke-width="1.8"/></g>
         </g></svg>
         <div class="progreso" aria-hidden="true"><i></i></div>
-        <ol class="pasos"><li class="paso"><b>1</b>CompartirCompartir</li><li class="paso"><b>2</b>Añadir a pantalla de inicio</li><li class="paso"><b>3</b>Añadir</li></ol>
+        <ol class="pasos"><li class="paso"><b>1</b>Compartir</li><li class="paso"><b>2</b>Añadir a pantalla de inicio</li><li class="paso"><b>3</b>Añadir</li></ol>
       </div>
     </div>
   </div>
